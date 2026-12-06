@@ -8,6 +8,7 @@
 
 ### Changed
 
+- Trim generic reuse and style wording from the installed startup rules.
 - Planning reuses applicable research and investigates only the gaps that affect the decision. When a plan relies on external research, review checks the evidence, licensing obligations, and rationale for adopted abstractions.
 - Route lifecycle work on complexity, uncertainty, coupling, risk and reversibility instead of file count. The fast lane replaces its file cap with a bounded-scope test and escalates security-sensitive and irreversible work; the shared hard stops outrank every lane exception; planning sizes reconnaissance to the unknowns; implementation runs single-writer stages directly and delegates only independent writers. Plans may omit an empty `GAPS.md` or `OPEN-QUESTIONS.md` when the README carries a standalone `Gaps: none` or `Open questions: none` line; the validator rejects a plan that has both the line and the file.
 - Refine verification-evidence guidance in `contracts/WORKFLOW.md`, `rules/core.md`, and the fast-lane, implementation, and review skills to distinguish `pass`, `fail`, `skip`, `not run`, and `unverifiable` claims, favor targeted boundary/failure regression tests alongside the fast loop and declared gate, and drop routine-command boilerplate caveats on bounded low-risk changes.
@@ -15,6 +16,7 @@
 
 ### Tests
 
+- Version the planned Wave 1 fixture at F3 2.0.0. Supply a starting plan and use behavioral acceptance tests and handoff content checks. Preserve the earlier records and their replay procedure.
 - Pin one matched-control effectiveness protocol and publish 36 sanitized live run records for native, v0.2.0, and the v0.3.0 candidate across four fixtures.
 - Give the review convergence fixture a local `discount-pricing` review branch (fixture `1.1.0`), add optional `review` blocks and `--omit-review-branch` to fixture materialization, and publish nine sanitized live review sessions with a deterministic scorer. The nine `1.0.0` escalation records are unchanged.
 - Run the F4 scorer's code and tests under the Codex workspace sandbox and refuse to score when it cannot be contained; check the installed harness version and clean up copied auth files on every exit path. Document what the F4 `1.1.0` sample does and does not measure.
