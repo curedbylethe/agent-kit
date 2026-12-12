@@ -266,6 +266,42 @@ directly. Produce an artifact only when a reader will use it. Review depth
 follows the same signals through the existing mechanisms, such as
 `review-plan`; this paragraph adds no review step and removes none.
 
+**Subagent model and effort.** A subagent never runs on a higher model tier
+or at a higher effort than its parent. Each spawn point has a lane class:
+
+| Spawn point | Lane |
+| :---------- | :--- |
+| `plan-from-issue` and `file-issue` reconnaissance | `reduced` |
+| `implement-from-plan` writer whose stage is low on all five signals | `reduced` |
+| fixers and every other writer; `review-plan` lanes, `engineer` review, `research-feature` streams | `inherit` |
+
+An `inherit` lane passes no model and no effort. An omitted value inherits
+only when neither the agent type nor a harness default sets it; otherwise use
+a type that sets neither, or pass the parent's value per call. In a `reduced`
+lane the parent picks one move, or keeps `inherit` when any signal is high for
+the lane's own work:
+
+- The same model at its lowest supported effort.
+- A lower tier of the same vendor, with an explicit effort at or below the
+  parent's effort name, or that model's lowest effort when the parent's effort is
+  unknown. Tiers, cheapest first: Claude `haiku` < `sonnet` < `opus` <
+  `fable`; OpenAI `luna` < `terra` < `sol` < `astra`. An unlisted vendor or
+  an unknown parent model allows only the first move. Effort names are
+  calibrated per model; comparing names is deliberate, so a lower tier never
+  runs at a higher effort name even when it costs less per token.
+
+Set effort whenever the model changes: a subagent on another model otherwise
+runs at that model's default. Pass both only as per-call parameters: Claude
+Code Agent `model` (an alias) and `effort`; Codex `spawn_agent` `model` and
+`reasoning_effort`, with the efforts `list_agent_models` lists; Cursor, a
+model ID with `[effort=...]`. Other harnesses pass nothing; Copilot and some
+Pi extensions then use their own default model. Never edit agent definitions
+or global configuration to lower a lane. Claude Code exposes the
+parent's effort as `$CLAUDE_EFFORT`; elsewhere treat it as unknown. When
+the parent cannot see its own value, a subagent default the user set (Codex
+`[agents] default_subagent_reasoning_effort`, Claude Code
+`CLAUDE_CODE_SUBAGENT_MODEL_FORCE`) applies as set, even above the parent.
+
 ## 9. Research (optional)
 
 Research can inform a decision before issue intake or answer a targeted
